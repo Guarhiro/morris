@@ -3,9 +3,9 @@ import { ArrowDown, ArrowUpRight, ArrowRight, X, CaretLeft, CaretRight, List, Ar
 
 const A = import.meta.env.BASE_URL + 'assets/';
 const products = [
-  { id: 'navy', name: 'NAVY', jp: 'ネイビー', number: '01', color: '#223047', image: 'product-navy-v2.png', line: '静かに、強く。', description: '深いネイビーに、円形の刺繍。\n控えめな色のなかに、確かな存在感を。', mark: 'CIRCULAR EMBLEM' },
-  { id: 'red', name: 'RED', jp: 'レッド', number: '02', color: '#ae242b', image: 'product-red-v1.png', line: '視線を、奪う。', description: '鮮やかなレッドに、流れるような刺繍。\n装いの中心になる、ひとつのアクセント。', mark: 'MONOGRAM' },
-  { id: 'grey', name: 'GREY', jp: 'グレー', number: '03', color: '#92918f', image: 'product-grey-v1.png', line: '余白に、個性を。', description: '柔らかなグレーに、アイボリーの刺繍。\n自分らしいバランスで、日常に馴染ませる。', mark: 'MONOGRAM' },
+  { id: 'navy', name: 'NAVY', jp: 'ネイビー', number: '01', color: '#223047', image: 'product-navy-morris-v1.png', line: '静かに、強く。', description: '深いネイビーに、円形の刺繍。\n控えめな色のなかに、確かな存在感を。', mark: 'CIRCULAR EMBLEM' },
+  { id: 'red', name: 'RED', jp: 'レッド', number: '02', color: '#ae242b', image: 'product-red-morris-v1.png', line: '視線を、奪う。', description: '鮮やかなレッドに、流れるような刺繍。\n装いの中心になる、ひとつのアクセント。', mark: 'MONOGRAM' },
+  { id: 'grey', name: 'GREY', jp: 'グレー', number: '03', color: '#92918f', image: 'product-grey-morris-v1.png', line: '余白に、個性を。', description: '柔らかなグレーに、アイボリーの刺繍。\n自分らしいバランスで、日常に馴染ませる。', mark: 'MONOGRAM' },
 ];
 
 function Wordmark({ light = false }) {
@@ -82,7 +82,7 @@ export default function App() {
 
       <main>
         <section id="top" className={'hero' + (heroReady ? ' hero--ready' : '')} aria-labelledby="hero-title">
-          <img className="hero-photo" src={A + 'rapper-studio-navy-v2.png'} alt="ネイビーの帽子を被ったラッパーが、スタジオ照明の下で両腕を広げている" fetchPriority="high" onLoad={() => requestAnimationFrame(() => requestAnimationFrame(() => setHeroReady(true)))} onError={() => setHeroReady(true)} />
+          <img className="hero-photo" src={A + 'rapper-studio-grey-morris-v1.png'} alt="側面にMorrisの刺繍が入ったグレーの帽子を被り、スタジオで両腕を広げるラッパー" fetchPriority="high" onLoad={() => requestAnimationFrame(() => requestAnimationFrame(() => setHeroReady(true)))} onError={() => setHeroReady(true)} />
           <div className="hero-topline"><span>HEADWEAR / COLLECTION</span><span>AN EXPRESSION OF SELF</span></div>
           <div className="hero-copy">
 
@@ -110,7 +110,7 @@ export default function App() {
             <div className="collection-gallery">
               <div className="gallery-top"><span>THE COLLECTION</span><span>{product.number} / 03</span></div>
               <div className="product-stage" aria-label={product.jp + 'の帽子'}>
-                {products.map((p, i) => <img key={p.id} className={'product-image product-image--' + p.id + (selected === i ? ' is-active' : '')} src={A + p.image} alt={p.jp + 'の帽子。' + (p.id === 'navy' ? '正面に円形の刺繍' : '正面にモノグラムの刺繍') + '、つばにホログラムステッカー'} aria-hidden={selected !== i} loading="lazy" />)}
+                {products.map((p, i) => <img key={p.id} className={'product-image product-image--' + p.id + (selected === i ? ' is-active' : '')} src={A + p.image} alt={p.jp + 'の帽子。' + (p.id === 'navy' ? '正面に円形の刺繍' : '正面にモノグラムの刺繍') + '、側面にMorrisの刺繍、つばにホログラムステッカー'} aria-hidden={selected !== i} loading="lazy" />)}
               </div>
               <div className="gallery-bottom">
                 <span>CHOOSE YOUR EXPRESSION</span>
@@ -153,7 +153,7 @@ export default function App() {
       <dialog ref={dialogRef} className={'product-dialog product-dialog--' + product.id} onCancel={e => { e.preventDefault(); closeDetail(); }} onClick={e => { if (e.target === dialogRef.current) closeDetail(); }} onClose={() => setDetailOpen(false)} aria-labelledby="detail-title">
         <button className="dialog-close" autoFocus aria-label="商品詳細を閉じる" onClick={closeDetail}><X size={24} weight="light" /></button>
         <div className="dialog-layout">
-          <div className={'dialog-photo dialog-photo--' + product.id}><img src={A + product.image} alt={product.jp + 'の帽子の拡大画像'} /></div>
+          <div className={'dialog-photo dialog-photo--' + product.id}><img src={A + product.image} alt={product.jp + 'の帽子の拡大画像。側面にMorrisの刺繍'} /></div>
           <div className="dialog-copy"><p className="eyebrow">THE COLLECTION / {product.number}</p><h2 id="detail-title">{product.name}<span>CAP</span></h2><h3>{product.line}</h3><p className="description">{product.description}</p><div className="color-picker" role="group" aria-label="詳細で帽子を選ぶ">{products.map((p,i) => <button className={'color-option' + (i === selected ? ' is-selected' : '')} key={p.id} onClick={() => setSelected(i)} aria-pressed={i === selected} aria-label={p.jp + 'を選ぶ'}><span className="color-chip" style={{backgroundColor:p.color}} /><span>{p.name}</span></button>)}</div><div className="detail-row"><span>COLOR</span><span>{product.jp}</span></div><div className="detail-row"><span>FRONT</span><span>{product.id === 'navy' ? '円形エンブレムの刺繍' : 'モノグラムの刺繍'}</span></div><div className="detail-row"><span>BRIM</span><span>ホログラムステッカー</span></div><p className="visual-note">掲載画像は商品写真をもとにしたイメージです。</p><button className="text-link" onClick={closeDetail}>コレクションに戻る <ArrowRight size={20} weight="light" /></button></div>
         </div>
       </dialog>
