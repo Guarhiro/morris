@@ -13,7 +13,7 @@ function Wordmark({ light = false }) {
 }
 
 function Crest({ light = false }) {
-  return <span className={'crest source-mark' + (light ? ' source-mark--light' : '')}><img src={A + 'crest-source.jpg'} alt="円形の鳥と文字のブランドシンボル" loading="lazy" /></span>;
+  return <span className={'crest source-mark' + (light ? ' source-mark--light' : '')}><img src={A + 'crest-registered-solid-v1.png'} alt="円形の鳥と文字のブランドシンボル" loading="lazy" /></span>;
 }
 
 export default function App() {
