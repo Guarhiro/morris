@@ -3,13 +3,13 @@ import { ArrowDown, ArrowUpRight, ArrowRight, X, CaretLeft, CaretRight, List, Ar
 
 const A = import.meta.env.BASE_URL + 'assets/';
 const products = [
-  { id: 'navy', name: 'NAVY', jp: 'ネイビー', number: '01', color: '#223047', image: 'product-navy-morris-v1.png', line: '静かに、強く。', description: '深いネイビーに、円形の刺繍。\n控えめな色のなかに、確かな存在感を。', mark: 'CIRCULAR EMBLEM' },
-  { id: 'red', name: 'RED', jp: 'レッド', number: '02', color: '#ae242b', image: 'product-red-morris-v1.png', line: '視線を、奪う。', description: '鮮やかなレッドに、流れるような刺繍。\n装いの中心になる、ひとつのアクセント。', mark: 'MONOGRAM' },
-  { id: 'grey', name: 'GREY', jp: 'グレー', number: '03', color: '#92918f', image: 'product-grey-morris-v1.png', line: '余白に、個性を。', description: '柔らかなグレーに、アイボリーの刺繍。\n自分らしいバランスで、日常に馴染ませる。', mark: 'MONOGRAM' },
+  { id: 'navy', name: 'NAVY', jp: 'ネイビー', number: '01', color: '#223047', image: 'product-navy-registered-v1.png', line: '静かに、強く。', description: '深いネイビーに、円形の刺繍。\n控えめな色のなかに、確かな存在感を。', mark: 'CIRCULAR EMBLEM' },
+  { id: 'red', name: 'RED', jp: 'レッド', number: '02', color: '#ae242b', image: 'product-red-registered-v1.png', line: '視線を、奪う。', description: '鮮やかなレッドに、流れるような刺繍。\n装いの中心になる、ひとつのアクセント。', mark: 'MONOGRAM' },
+  { id: 'grey', name: 'GREY', jp: 'グレー', number: '03', color: '#92918f', image: 'product-grey-registered-v1.png', line: '余白に、個性を。', description: '柔らかなグレーに、アイボリーの刺繍。\n自分らしいバランスで、日常に馴染ませる。', mark: 'MONOGRAM' },
 ];
 
 function Wordmark({ light = false }) {
-  return <span className={'wordmark source-mark' + (light ? ' source-mark--light' : '')}><img src={A + 'wordmark-source.jpg'} alt="mori、末尾に二重線のドルマークを持つブランドロゴ" /></span>;
+  return <span className={'wordmark source-mark' + (light ? ' source-mark--light' : '')}><img src={A + 'wordmark-registered-solid-v1.png'} alt="Morrisの横長商標ロゴ" /></span>;
 }
 
 function Crest({ light = false }) {
@@ -82,7 +82,7 @@ export default function App() {
 
       <main>
         <section id="top" className={'hero' + (heroReady ? ' hero--ready' : '')} aria-labelledby="hero-title">
-          <img className="hero-photo" src={A + 'rapper-studio-grey-morris-v1.png'} alt="側面にMorrisの刺繍が入ったグレーの帽子を被り、スタジオで両腕を広げるラッパー" fetchPriority="high" onLoad={() => requestAnimationFrame(() => requestAnimationFrame(() => setHeroReady(true)))} onError={() => setHeroReady(true)} />
+          <img className="hero-photo" src={A + 'rapper-studio-grey-registered-v1.png'} alt="側面にMorrisの刺繍が入ったグレーの帽子を被り、スタジオで両腕を広げるラッパー" fetchPriority="high" onLoad={() => requestAnimationFrame(() => requestAnimationFrame(() => setHeroReady(true)))} onError={() => setHeroReady(true)} />
           <div className="hero-topline"><span>HEADWEAR / COLLECTION</span><span>AN EXPRESSION OF SELF</span></div>
           <div className="hero-copy">
 
